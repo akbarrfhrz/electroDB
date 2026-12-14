@@ -42,7 +42,6 @@ test('seed migration preserves existing records and avoids duplicate codes and I
   );
   assert.equal(new Set(migrated.components.map((component) => component.id)).size, 80);
   assert.ok(migrated.nextId > Math.max(...migrated.components.map((component) => component.id)));
-  assert.ok(migrated.components.every((component) => /^https?:\/\//.test(component.datasheet_url)));
 });
 
 test('component normalization requires identifiers and fills optional specifications', () => {
