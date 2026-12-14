@@ -158,6 +158,70 @@ static void parse_component_payload(const char *body, Component *out) {
     json_get_string(body, "datasheet_url", out->datasheet_url, sizeof(out->datasheet_url));
 }
 
+static const char *official_datasheet_url(const Component *c) {
+    if (strncmp(c->code, "RES-", 4) == 0) return "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf";
+    if (strcmp(c->code, "CAP-1N-CER") == 0 || strcmp(c->code, "CAP-10N-CER") == 0 ||
+        strcmp(c->code, "CAP-1U-CER") == 0 || strcmp(c->code, "CAP-100N-0805") == 0)
+        return "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor";
+    if (strncmp(c->code, "CAP-", 4) == 0) return "https://www.nichicon.co.jp/english/products/pdfs/e-uvr.pdf";
+    if (strcmp(c->code, "DIO-1N4148") == 0) return "https://www.onsemi.com/pdf/datasheet/mmsd4148-d.pdf";
+    if (strcmp(c->code, "DIO-1N5819") == 0) return "https://www.onsemi.com/pdf/datasheet/1n5817-d.pdf";
+    if (strcmp(c->code, "DIO-1N5408") == 0) return "https://www.vishay.com/docs/88516/1n5400.pdf";
+    if (strcmp(c->code, "DIO-UF4007") == 0) return "https://www.vishay.com/docs/88763/uf4001.pdf";
+    if (strcmp(c->code, "DIO-BZX55C5V1") == 0) return "https://www.vishay.com/docs/85604/bzx55.pdf";
+    if (strcmp(c->code, "DIO-1N4733A") == 0) return "https://www.onsemi.com/pdf/datasheet/1n4728a-d.pdf";
+    if (strcmp(c->code, "LED-RED-5MM") == 0) return "https://www.kingbrightusa.com/product.asp?catalog_name=LED&product_id=WP7113ID";
+    if (strcmp(c->code, "LED-BLUE-5MM") == 0) return "https://www.kingbrightusa.com/product.asp?catalog_name=LED&product_id=WP7113QBD";
+    if (strcmp(c->code, "TRN-BC547B") == 0) return "https://www.onsemi.com/pdf/datasheet/bc550-d.pdf";
+    if (strcmp(c->code, "TRN-BC557B") == 0) return "https://www.onsemi.com/pdf/datasheet/bc556-d.pdf";
+    if (strcmp(c->code, "TRN-2N3904") == 0) return "https://www.onsemi.com/pdf/datasheet/2n3903-d.pdf";
+    if (strcmp(c->code, "TRN-2N3906") == 0) return "https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf";
+    if (strcmp(c->code, "TRN-TIP120") == 0 || strcmp(c->code, "TRN-TIP122") == 0) return "https://www.onsemi.com/pdf/datasheet/tip120-d.pdf";
+    if (strcmp(c->code, "MOS-2N7000") == 0) return "https://www.onsemi.com/pdf/datasheet/2n7000-d.pdf";
+    if (strcmp(c->code, "MOS-IRLZ44N") == 0) return "https://www.infineon.com/dgdl/irlz44npbf.pdf";
+    if (strcmp(c->code, "MOS-IRF540N") == 0) return "https://www.infineon.com/dgdl/irf540nspbf.pdf";
+    if (strcmp(c->code, "MOS-AO3400A") == 0) return "https://aosmd.com/res/datasheets/AO3400A.pdf";
+    if (strcmp(c->code, "IC-LM317T") == 0) return "https://www.ti.com/lit/ds/symlink/lm317.pdf";
+    if (strcmp(c->code, "IC-LM7812CT") == 0) return "https://www.onsemi.com/pdf/datasheet/lm7812ct-d.pdf";
+    if (strcmp(c->code, "IC-AMS1117-3V3") == 0) return "https://www.ti.com/lit/ds/symlink/lm1117.pdf";
+    if (strcmp(c->code, "IC-LM386N") == 0) return "https://www.ti.com/lit/ds/symlink/lm386.pdf";
+    if (strcmp(c->code, "IC-LM393N") == 0) return "https://www.ti.com/lit/ds/symlink/lm393.pdf";
+    if (strcmp(c->code, "IC-ULN2003A") == 0) return "https://www.ti.com/lit/ds/symlink/uln2003a.pdf";
+    if (strcmp(c->code, "IC-L293D") == 0) return "https://www.ti.com/lit/ds/symlink/l293d.pdf";
+    if (strcmp(c->code, "IC-CD4017BE") == 0) return "https://www.ti.com/lit/ds/symlink/cd4017b.pdf";
+    if (strcmp(c->code, "IC-74HC595") == 0) return "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf";
+    if (strcmp(c->code, "IC-74HC165") == 0) return "https://www.ti.com/lit/ds/symlink/sn74hc165.pdf";
+    if (strcmp(c->code, "MOD-L298N") == 0) return "https://www.st.com/resource/en/datasheet/l298.pdf";
+    if (strcmp(c->code, "MOD-LM2596") == 0) return "https://www.ti.com/lit/ds/symlink/lm2596.pdf";
+    if (strcmp(c->code, "MOD-TP4056") == 0) return "https://dlnmh9ip6v2.oregondemart.com/datasheets/Components/General%20IC/TP4056.pdf";
+    if (strcmp(c->code, "MOD-DHT11") == 0) return "https://www.handsontec.com/dataspecs/sensor/DHT11.pdf";
+    if (strcmp(c->code, "MOD-DHT22") == 0) return "https://cdn.sparkfun.com/assets/f/4/e/8/3/DHT22.pdf";
+    if (strcmp(c->code, "MOD-HC-SR04") == 0) return "https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf";
+    if (strcmp(c->code, "MOD-DS18B20") == 0) return "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf";
+    if (strcmp(c->code, "MOD-MPU6050") == 0) return "https://invensense.tdk.com/wp-content/uploads/2015/02/MPU-6000-Datasheet1.pdf";
+    if (strcmp(c->code, "MOD-HC-SR501") == 0) return "https://www.epitran.it/ebayDocs/def_file_product_792.pdf";
+    if (strcmp(c->code, "MOD-TCRT5000") == 0) return "https://www.vishay.com/docs/83760/tcrt5000.pdf";
+    if (strcmp(c->code, "MOD-LDR") == 0) return "https://www.arduino.cc/en/uploads/Main/LightSensor.pdf";
+    if (strcmp(c->code, "MOD-MQ2") == 0) return "https://www.pololu.com/file/0J309/MQ2.pdf";
+    if (strcmp(c->code, "MOD-BMP280") == 0) return "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf";
+    if (strcmp(c->code, "MOD-BH1750") == 0) return "https://fscdn.rohm.com/en/products/databook/datasheet/ic/sensor/light/bh1750fvi-e.pdf";
+    if (strcmp(c->code, "MOD-INA219") == 0) return "https://www.ti.com/lit/ds/symlink/ina219.pdf";
+    if (strcmp(c->code, "MOD-MFRC522") == 0) return "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf";
+    if (strcmp(c->code, "MOD-OLED-SSD1306") == 0) return "https://cdn-shop.adafruit.com/datasheets/SSD1306.pdf";
+    if (strcmp(c->code, "MOD-LCD1602-I2C") == 0) return "https://www.sparkfun.com/datasheets/LCD/HD44780.pdf";
+    if (strcmp(c->code, "IC-74HC00") == 0) return "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf";
+    if (strcmp(c->code, "IC-74HC14") == 0) return "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf";
+    if (strcmp(c->code, "IC-PC817") == 0) return "https://global.sharp/products/device/lineup/data/pdf/datasheet/pc817_e.pdf";
+    if (strcmp(c->code, "MCU-ATMEGA328P-PU") == 0) return "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf";
+    if (strcmp(c->code, "MOD-DS3231") == 0) return "https://www.analog.com/media/en/technical-documentation/data-sheets/ds3231.pdf";
+    if (strcmp(c->code, "IC-CH340G") == 0) return "https://www.wch-ic.com/downloads/CH340DS1_PDF.html";
+    if (strcmp(c->code, "IC-MCP3008") == 0) return "https://ww1.microchip.com/downloads/en/DeviceDoc/21295d.pdf";
+    if (strcmp(c->code, "MOD-ADS1115") == 0) return "https://www.ti.com/lit/ds/symlink/ads1115.pdf";
+    if (strcmp(c->code, "IC-DS1307") == 0) return "https://ww1.microchip.com/downloads/en/DeviceDoc/20002058J.pdf";
+    if (strcmp(c->code, "IC-24LC256") == 0) return "https://ww1.microchip.com/downloads/en/DeviceDoc/21203M.pdf";
+    return c->datasheet_url;
+}
+
 static void component_to_json(const Component *c, char *buf, int buf_len) {
     char code_e[96], name_e[256], cat_e[96], sub_e[160], mpn_e[128], mfr_e[128];
     char val_e[128], tol_e[96], volt_e[96], curr_e[96], pow_e[96], temp_e[96];
@@ -188,7 +252,22 @@ static void component_to_json(const Component *c, char *buf, int buf_len) {
 
     json_escape(c->price_estimate, price_e, sizeof(price_e));
     json_escape(c->where_to_buy, buy_e, sizeof(buy_e));
-    json_escape(c->datasheet_url, url_e, sizeof(url_e));
+    char effective_url[MAX_URL_LEN];
+    const char *datasheet_url = c->datasheet_url;
+    if (!datasheet_url || datasheet_url[0] == '\0') {
+        datasheet_url = official_datasheet_url(c);
+    }
+    if (datasheet_url && (strncmp(datasheet_url, "https://", 8) == 0 ||
+                          strncmp(datasheet_url, "http://", 7) == 0)) {
+        if (strncmp(datasheet_url, "http://", 7) == 0) {
+            snprintf(effective_url, sizeof(effective_url), "https://%s", datasheet_url + 7);
+        } else {
+            snprintf(effective_url, sizeof(effective_url), "%s", datasheet_url);
+        }
+    } else {
+        effective_url[0] = '\0';
+    }
+    json_escape(effective_url, url_e, sizeof(url_e));
 
     snprintf(buf, (size_t)buf_len,
              "{\"id\":%d,\"code\":\"%s\",\"name\":\"%s\",\"category\":\"%s\","

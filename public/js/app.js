@@ -92,7 +92,9 @@ function closeFormModal() {
   document.getElementById('formModal').classList.remove('open');
 }
 
-async function handleDeleteComponent(id, name) {
+async function handleDeleteComponent(id) {
+  const item = catalogItems.find((component) => component.id === id);
+  const name = item?.name || `ID #${id}`;
   if (!confirm(`Hapus referensi "${name}" dari katalog?`)) return;
   try {
     await ElectroAPI.deleteComponent(id);

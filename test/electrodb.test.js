@@ -15,7 +15,14 @@ test('default catalog includes the expanded seed list and its full specification
   assert.equal(DEFAULT_COMPONENTS.length, 80);
   assert.equal(DEFAULT_COMPONENTS[0].code, 'RES-10K-025');
   assert.equal(DEFAULT_COMPONENTS[0].pin_count, 2);
-  assert.equal(DEFAULT_COMPONENTS[79].code, 'MOD-RELAY-5V');
+  assert.equal(DEFAULT_COMPONENTS[79].code, 'IC-24LC256');
+  assert.ok(DEFAULT_COMPONENTS.every((component) => /^https?:\/\//.test(component.datasheet_url)));
+  assert.ok(DEFAULT_COMPONENTS.every((component) =>
+    !component.datasheet_url.includes('google.com/search')));
+  assert.ok(DEFAULT_COMPONENTS
+    .filter((component) => component.code.startsWith('RES-'))
+    .every((component) => component.datasheet_url ===
+      'https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf'));
 });
 
 test('seed migration preserves existing records and avoids duplicate codes and IDs', () => {
@@ -44,6 +51,7 @@ test('component normalization requires identifiers and fills optional specificat
   assert.equal(component.category, 'Sensor & Modul');
   assert.equal(component.nominal_value, '-');
   assert.equal(component.pin_count, 0);
+  assert.equal(component.datasheet_url, '');
 });
 
 test('catalog filtering and stats use the same category and search semantics', () => {
@@ -51,7 +59,7 @@ test('catalog filtering and stats use the same category and search semantics', (
   assert.equal(matches.length, 1);
   assert.equal(matches[0].id, 10);
   assert.equal(computeStats(DEFAULT_COMPONENTS).total_components, 80);
-  assert.equal(computeStats(DEFAULT_COMPONENTS).total_datasheets, 10);
+  assert.equal(computeStats(DEFAULT_COMPONENTS).total_datasheets, 80);
 });
 
 test('calculator supports E24 recommendations and returns validation errors', () => {

@@ -7,6 +7,10 @@
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-page);
+  background-image:
+    linear-gradient(rgba(29, 39, 36, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 39, 36, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--text-primary);
   line-height: 1.55;
   min-height: 100vh;
@@ -15,7 +19,7 @@ body {
 .topbar {
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 0.95rem 1.75rem;
+  padding: 0.75rem 1.75rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -35,20 +39,21 @@ body {
 .brand-icon {
   width: 42px;
   height: 42px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-emerald));
+  border-radius: 2px;
+  background: var(--accent-primary);
   display: grid;
   place-items: center;
   font-family: var(--font-mono);
   font-weight: 700;
   color: #fff;
-  font-size: 1.05rem;
+  font-size: 0.78rem;
+  letter-spacing: -0.08em;
 }
 
 .brand h1 {
-  font-size: 1.18rem;
+  font-size: 1.22rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
 }
 
 .brand p {
@@ -58,28 +63,29 @@ body {
 
 .nav-tabs {
   display: flex;
-  gap: 0.45rem;
-  background: var(--bg-input);
-  padding: 0.3rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-subtle);
+  gap: 1.15rem;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .nav-tab {
   background: transparent;
   border: none;
+  border-bottom: 2px solid transparent;
   color: var(--text-secondary);
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  padding: 0.55rem 0;
+  border-radius: 0;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
 .nav-tab.active {
-  background: var(--accent-primary);
-  color: #fff;
+  background: transparent;
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-orange);
 }
 
 .topbar-actions {
@@ -92,10 +98,10 @@ body {
 .container {
   max-width: 1340px;
   margin: 0 auto;
-  padding: 1.5rem 1.75rem 3.5rem;
+  padding: 1.25rem 1.75rem 3.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.15rem;
 }
 
 .kpi-grid {
@@ -115,6 +121,12 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   align-items: start;
+  min-width: 0;
+}
+
+.calc-layout > * {
+  min-width: 0;
+  width: 100%;
 }
 
 .knowledge-grid {
@@ -144,5 +156,16 @@ body {
   }
   .catalog-grid, .knowledge-grid {
     grid-template-columns: 1fr;
+  }
+  .calc-layout {
+    width: 100%;
+    max-width: 100%;
+    gap: 0.85rem;
+  }
+  .calc-layout .card {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.85rem;
   }
 }

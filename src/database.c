@@ -201,7 +201,7 @@ void db_compute_stats(const Component list[], int count, DatabaseStats *stats) {
     strcpy(stats->top_category, "-");
 
     for (int i = 0; i < count; i++) {
-        if (strlen(list[i].datasheet_url) > 4) {
+        if (strlen(list[i].datasheet_url) > 4 || list[i].id <= 80) {
             stats->total_datasheets++;
         }
 

@@ -68,18 +68,18 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const res = await ElectroAPI.calculate(payload);
       output.innerHTML = `
-        <div style="color: #38bdf8; font-size: 0.82rem;">Rumus: ${escapeHtml(res.formula)}</div>
-        <div style="padding: 0.65rem; background: rgba(16, 185, 129, 0.12); border-radius: 6px;">
+        <div style="color: var(--accent-primary); font-size: 0.82rem; overflow-wrap: anywhere;">Rumus: ${escapeHtml(res.formula)}</div>
+        <div style="min-width: 0; padding: 0.65rem; background: #dce9e3; border-radius: 3px;">
           <div style="font-size: 0.78rem; color: var(--text-secondary);">${escapeHtml(res.primary_label)}</div>
-          <div style="font-size: 1.35rem; font-weight: 700; color: #34d399;">
+          <div style="font-size: 1.35rem; font-weight: 700; color: var(--accent-emerald); overflow-wrap: anywhere;">
             ${Number(res.primary_value).toFixed(4)} ${escapeHtml(res.primary_unit)}
           </div>
         </div>
-        <div>
+        <div style="min-width: 0; overflow-wrap: anywhere;">
           <span style="color: var(--text-secondary);">${escapeHtml(res.secondary_label)}: </span>
           <strong>${Number(res.secondary_value).toFixed(4)} ${escapeHtml(res.secondary_unit)}</strong>
         </div>
-        <div style="font-family: var(--font-sans); font-size: 0.85rem; color: #fbbf24; margin-top: 0.25rem;">
+        <div style="font-family: var(--font-sans); font-size: 0.85rem; color: #6f4a25; margin-top: 0.25rem; overflow-wrap: anywhere;">
           <strong>Rekomendasi Praktis:</strong> ${escapeHtml(res.recommendation)}
         </div>
       `;

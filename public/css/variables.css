@@ -1,28 +1,29 @@
 /* Design Tokens — ElectroDB Reference & Engineering Hub */
 :root {
-  --bg-page: #090d16;
-  --bg-surface: #111827;
-  --bg-surface-elevated: #1e293b;
-  --bg-input: #0b1120;
-  --border-subtle: #283548;
-  --border-focus: #38bdf8;
+  --bg-page: #f2f0ea;
+  --bg-surface: #fbfaf7;
+  --bg-surface-elevated: #e9e6dc;
+  --bg-input: #fffefa;
+  --border-subtle: #d4d0c4;
+  --border-strong: #aaa694;
+  --border-focus: #d45b28;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #1d2724;
+  --text-secondary: #5c665f;
+  --text-muted: #7b827a;
 
-  --accent-primary: #0ea5e9;
-  --accent-primary-hover: #0284c7;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  --accent-purple: #8b5cf6;
+  --accent-primary: #1d5d50;
+  --accent-primary-hover: #16483e;
+  --accent-emerald: #2f735e;
+  --accent-amber: #b76524;
+  --accent-rose: #ad4238;
+  --accent-orange: #d45b28;
 
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.38);
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 7px;
+  --shadow-card: none;
 }

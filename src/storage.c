@@ -22,7 +22,7 @@ typedef struct {
     int next_id;
 } LegacyFileHeader;
 
-#define CATALOG_SEED_VERSION 2
+#define CATALOG_SEED_VERSION 3
 
 static Component seed_catalog[MAX_COMPONENTS];
 void storage_ensure_dir(void) {
@@ -61,7 +61,7 @@ void storage_seed_defaults(Component list[], int *count, int *next_id) {
             "Non-polar. Kode warna 4 gelang: Cokelat - Hitam - Oranye - Emas. Gunakan batas daya maks 50% (0.125W) agar tidak panas berlebih.",
             "Rp 100 - Rp 300 / pcs",
             "Toko Komponen Lokal (Candi Elektronik / Sinar Jaya Semarang), Tokopedia, Shopee",
-            "https://www.vishay.com/docs/28705/cf.pdf"
+            "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf"
         },
         {
             2,
@@ -311,7 +311,7 @@ void storage_seed_defaults(Component list[], int *count, int *next_id) {
             "Non-polar; pastikan rating daya dan tegangan kerja tidak terlampaui.",
             "Hubungi penjual",
             "Toko komponen / marketplace",
-            ""
+            "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf"
         },
         {
             12,
@@ -336,7 +336,7 @@ void storage_seed_defaults(Component list[], int *count, int *next_id) {
             "Non-polar; pastikan rating daya dan tegangan kerja tidak terlampaui.",
             "Hubungi penjual",
             "Toko komponen / marketplace",
-            ""
+            "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf"
         },
         {
             13,
@@ -361,7 +361,7 @@ void storage_seed_defaults(Component list[], int *count, int *next_id) {
             "Non-polar; pastikan rating daya dan tegangan kerja tidak terlampaui.",
             "Hubungi penjual",
             "Toko komponen / marketplace",
-            ""
+            "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf"
         },
         {
             14,
@@ -386,7 +386,7 @@ void storage_seed_defaults(Component list[], int *count, int *next_id) {
             "Non-polar; pastikan rating daya dan tegangan kerja tidak terlampaui.",
             "Hubungi penjual",
             "Toko komponen / marketplace",
-            ""
+            "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf"
         },
         {
             15,
@@ -411,7 +411,7 @@ void storage_seed_defaults(Component list[], int *count, int *next_id) {
             "Non-polar; pastikan rating daya dan tegangan kerja tidak terlampaui.",
             "Hubungi penjual",
             "Toko komponen / marketplace",
-            ""
+            "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf"
         },
         {
             16,
@@ -436,7 +436,7 @@ void storage_seed_defaults(Component list[], int *count, int *next_id) {
             "Non-polar; pastikan rating daya dan tegangan kerja tidak terlampaui.",
             "Hubungi penjual",
             "Toko komponen / marketplace",
-            ""
+            "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf"
         },
         {
             17,
@@ -2098,6 +2098,21 @@ static void append_seed_expansion(Component list[], int *count, int *next_id) {
     }
 }
 
+static int migrate_datasheet_urls(Component list[], int count) {
+    int changed = 0;
+    const char *resistor_url =
+        "https://www.mouser.com/datasheet/2/447/Yageo_CFR_series-1957797.pdf";
+
+    for (int i = 0; i < count; i++) {
+        if (strncmp(list[i].code, "RES-", 4) == 0 &&
+            strcmp(list[i].datasheet_url, resistor_url) != 0) {
+            snprintf(list[i].datasheet_url, sizeof(list[i].datasheet_url), "%s", resistor_url);
+            changed = 1;
+        }
+    }
+    return changed;
+}
+
 int storage_save(const Component list[], int count, int next_id) {
     storage_ensure_dir();
     FILE *fp = fopen(DB_FILE_PATH, "wb");
@@ -2189,8 +2204,13 @@ int storage_load(Component list[], int *count, int *next_id) {
     *next_id = stored_next_id > 0 ? stored_next_id : (stored_count + 1);
     fclose(fp);
 
+    int changed = migrate_datasheet_urls(list, *count);
+
     if (seed_version < CATALOG_SEED_VERSION) {
         append_seed_expansion(list, count, next_id);
+        changed = 1;
+    }
+    if (changed) {
         return storage_save(list, *count, *next_id);
     }
     return 1;

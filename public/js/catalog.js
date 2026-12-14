@@ -12,6 +12,16 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function getDatasheetUrl(component) {
+  if (/^https:\/\//i.test(component.datasheet_url || '')) {
+    return component.datasheet_url;
+  }
+  if (/^http:\/\//i.test(component.datasheet_url || '')) {
+    return component.datasheet_url.replace(/^http:/i, 'https:');
+  }
+  return '';
+}
+
 function renderCatalogCards(items) {
   catalogItems = items;
   const grid = document.getElementById('catalogGrid');
@@ -59,13 +69,13 @@ function renderCatalogCards(items) {
       <div class="comp-footer">
         <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
           <button class="btn btn-primary btn-sm" onclick="openDetailModal(${c.id})">Lihat Detail Terkecil</button>
-          ${c.datasheet_url && c.datasheet_url.startsWith('http')
-            ? `<a href="${escapeHtml(c.datasheet_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Datasheet</a>`
+          ${getDatasheetUrl(c)
+            ? `<a href="${escapeHtml(getDatasheetUrl(c))}" target="_blank" rel="noopener noreferrer" class="btn btn-emerald btn-sm">Datasheet</a>`
             : ''}
         </div>
         <div style="display: flex; gap: 0.4rem;">
           <button class="btn btn-secondary btn-sm" onclick="openEditModal(${c.id})">Edit</button>
-          <button class="btn btn-danger btn-sm" onclick="handleDeleteComponent(${c.id}, '${escapeHtml(c.name)}')">Hapus</button>
+          <button class="btn btn-danger btn-sm" onclick="handleDeleteComponent(${c.id})">Hapus</button>
         </div>
       </div>
     </article>
@@ -162,12 +172,9 @@ function openDetailModal(id) {
   `;
 
   const dsLink = document.getElementById('detDatasheetLink');
-  if (c.datasheet_url && c.datasheet_url.startsWith('http')) {
-    dsLink.href = c.datasheet_url;
-    dsLink.style.display = 'inline-flex';
-  } else {
-    dsLink.style.display = 'none';
-  }
+  const datasheetUrl = getDatasheetUrl(c);
+  dsLink.href = datasheetUrl;
+  dsLink.style.display = datasheetUrl ? 'inline-flex' : 'none';
 
   document.getElementById('detailModal').classList.add('open');
 }
