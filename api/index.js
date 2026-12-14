@@ -77,12 +77,12 @@ async function ensureDatabase() {
           version bigint NOT NULL,
           next_id integer NOT NULL,
           components jsonb NOT NULL,
-          seed_version integer NOT NULL DEFAULT 2
+          seed_version integer NOT NULL DEFAULT ${SEED_VERSION}
         )
       `;
       await client`
         ALTER TABLE electrodb_state
-        ADD COLUMN IF NOT EXISTS seed_version integer NOT NULL DEFAULT 1
+        ADD COLUMN IF NOT EXISTS seed_version integer NOT NULL DEFAULT ${SEED_VERSION}
       `;
       await client`
         INSERT INTO electrodb_state (id, version, next_id, components, seed_version)
